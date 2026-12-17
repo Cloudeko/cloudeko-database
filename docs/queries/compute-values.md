@@ -9,8 +9,8 @@ in the database rather than in Java when you filter, sort or page by the value.
 The examples on this page use these imports:
 
 ```java
-import static dev.horizon.basepoint.expression.Expression.*;
-import static dev.horizon.basepoint.filter.Filter.*;
+import static dev.cloudeko.database.expression.Expression.*;
+import static dev.cloudeko.database.filter.Filter.*;
 ```
 
 ## Select a computed value

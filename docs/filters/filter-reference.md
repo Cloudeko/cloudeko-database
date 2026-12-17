@@ -1,6 +1,6 @@
 # Filter reference
 
-The static methods of `dev.horizon.basepoint.filter.Filter` create filters for `where` and `having`. Every value
+The static methods of `dev.cloudeko.database.filter.Filter` create filters for `where` and `having`. Every value
 becomes a placeholder, and `null` renders `NULL`. For the tasks, see [Filter rows](filter-rows.md).
 
 Each method that takes a column name also takes an `Expression`, for example `gt(sum("total"), 1000)` or
@@ -92,7 +92,7 @@ union of such queries.
 | Method             | Description                                                                             |
 | ------------------ | --------------------------------------------------------------------------------------- |
 | `of(text)`         | Parses a filter in the AIP-160 syntax. See [Filter text syntax](filter-text-syntax.md). |
-| `of(text, parser)` | Parses a filter with an aquery parser, for example `new CelFilterParser()`.             |
+| `of(text, parser)` | Parses a filter with an Cloudeko AIP parser, for example `new CelFilterParser()`.             |
 
 Both return a `Text` filter, which translates into filters when its statement renders. `text.translate(relations)`
 gives the filters for the names of the relations that fields of two parts read.

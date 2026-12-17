@@ -8,7 +8,7 @@ filter does not empty the table.
 The examples on this page use these imports:
 
 ```java
-import static dev.horizon.basepoint.filter.Filter.*;
+import static dev.cloudeko.database.filter.Filter.*;
 ```
 
 ## Delete rows

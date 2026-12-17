@@ -1,7 +1,7 @@
 # Filter text syntax
 
 `where(String)` and `Filter.of(String)` read filters in the [AIP-160](https://google.aip.dev/160) syntax with the
-aquery EBNF parser. For the task, see [Filter rows](filter-rows.md). The text parses when you pass it, and translates into the same filters that the Java methods
+Cloudeko AIP EBNF parser. For the task, see [Filter rows](filter-rows.md). The text parses when you pass it, and translates into the same filters that the Java methods
 create when the statement renders.
 
 ## Quick reference
@@ -78,13 +78,13 @@ timestamp column with a typed value, use a Java filter, for example `gt("created
 
 ## Errors
 
-Text that does not parse throws `dev.horizon.aquery.InvalidQueryException` when you pass it. Text that parses but has
-no translation throws `dev.horizon.aquery.aip160.InvalidFilterException`, which extends it, when the statement
+Text that does not parse throws `dev.cloudeko.aip.InvalidQueryException` when you pass it. Text that parses but has
+no translation throws `dev.cloudeko.aip.aip160.InvalidFilterException`, which extends it, when the statement
 renders. Each message, with its cause and fix, is in [Troubleshooting filters](troubleshooting-filters.md).
 
 ## CEL
 
-To write filters in CEL, add the `dev.horizon:aquery-grammar-cel` dependency and pass its parser:
+To write filters in CEL, add the `dev.cloudeko:cloudeko-aip-grammar-cel` dependency and pass its parser:
 
 ```java
 Filter open = Filter.of("state == 'OPEN' && total > 100", new CelFilterParser());

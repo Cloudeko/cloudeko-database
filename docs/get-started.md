@@ -1,6 +1,6 @@
 # Get started
 
-In this guide, you add Basepoint for PostgreSQL to a Maven project, build a query of a table, and run it with JDBC.
+In this guide, you add Cloudeko Database for PostgreSQL to a Maven project, build a query of a table, and run it with JDBC.
 
 ## Prerequisites
 
@@ -25,15 +25,15 @@ In this guide, you add Basepoint for PostgreSQL to a Maven project, build a quer
    <repositories>
      <repository>
        <id>github</id>
-       <url>https://maven.pkg.github.com/zZHorizonZz/basepoint</url>
+       <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
      </repository>
    </repositories>
 
    <dependencies>
      <dependency>
-       <groupId>dev.horizon</groupId>
-       <artifactId>basepoint-dialect-postgres</artifactId>
-       <version>0.4.2-SNAPSHOT</version>
+       <groupId>dev.cloudeko</groupId>
+       <artifactId>cloudeko-database-dialect-postgres</artifactId>
+       <version>0.1.0-SNAPSHOT</version>
      </dependency>
    </dependencies>
    ```
@@ -53,8 +53,8 @@ In this guide, you add Basepoint for PostgreSQL to a Maven project, build a quer
    </settings>
    ```
 
-For MariaDB, SQL Server or SQLite, use `basepoint-dialect-mariadb`, `basepoint-dialect-sqlserver` or
-`basepoint-dialect-sqlite`.
+For MariaDB, SQL Server or SQLite, use `cloudeko-database-dialect-mariadb`, `cloudeko-database-dialect-sqlserver` or
+`cloudeko-database-dialect-sqlite`.
 
 ## 2. Build a query
 

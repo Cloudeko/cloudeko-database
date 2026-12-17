@@ -48,9 +48,9 @@ jobs:
       - name: Verify
         run: >-
           mvn --batch-mode --no-transfer-progress verify
-          -Dbasepoint.test.postgres.image=${{ matrix.servers.postgres }}
-          -Dbasepoint.test.mariadb.image=${{ matrix.servers.mariadb }}
-          -Dbasepoint.test.sqlserver.image=${{ matrix.servers.sqlserver }}
+          -Dcloudeko.database.test.postgres.image=${{ matrix.servers.postgres }}
+          -Dcloudeko.database.test.mariadb.image=${{ matrix.servers.mariadb }}
+          -Dcloudeko.database.test.sqlserver.image=${{ matrix.servers.sqlserver }}
         env:
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,7 +74,7 @@ jobs:
         if: success() && matrix.servers.name == 'newest'
         with:
           name: jars
-          path: '*/target/basepoint*.jar'
+          path: '*/target/cloudeko-database*.jar'
           if-no-files-found: error
 
   publish-snapshot:

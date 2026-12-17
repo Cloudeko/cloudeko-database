@@ -7,10 +7,10 @@ own module. For how a dialect renders, see [About statements and decorators](abo
 
 | Dialect            | Module                        | Minimum version | Identifier quotes | Default placeholder |
 | ------------------ | ----------------------------- | --------------- | ----------------- | ------------------- |
-| `PostgresDialect`  | `basepoint-dialect-postgres`  | PostgreSQL 13   | `"name"`          | `$1`                |
-| `MariaDbDialect`   | `basepoint-dialect-mariadb`   | MariaDB 11.4    | `` `name` ``      | `?`                 |
-| `SqlServerDialect` | `basepoint-dialect-sqlserver` | SQL Server 2017 | `[name]`          | `@p1`               |
-| `SqliteDialect`    | `basepoint-dialect-sqlite`    | SQLite 3.44     | `"name"`          | `?`                 |
+| `PostgresDialect`  | `cloudeko-database-dialect-postgres`  | PostgreSQL 13   | `"name"`          | `$1`                |
+| `MariaDbDialect`   | `cloudeko-database-dialect-mariadb`   | MariaDB 11.4    | `` `name` ``      | `?`                 |
+| `SqlServerDialect` | `cloudeko-database-dialect-sqlserver` | SQL Server 2017 | `[name]`          | `@p1`               |
+| `SqliteDialect`    | `cloudeko-database-dialect-sqlite`    | SQLite 3.44     | `"name"`          | `?`                 |
 
 A quote character in a name is doubled, and a `]` on SQL Server. Each dialect has a no-argument constructor that
 uses the default placeholder. To use another placeholder style, pass a `ParameterStyle`:
@@ -75,7 +75,7 @@ To add your own decorator, see [Add a decorator](add-a-decorator.md).
 
 ## Generated names
 
-Basepoint generates these names in the SQL:
+Cloudeko Database generates these names in the SQL:
 
 | Name            | Use                                                                                                                     |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------- |

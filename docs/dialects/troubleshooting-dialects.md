@@ -5,11 +5,11 @@ The errors and surprises of each database, the most frequent first.
 ## A JSON object of related rows needs their column names. List the...
 
 ```text
-dev.horizon.basepoint.UnsupportedFeatureException: A JSON object of related rows needs their column names. List the columns of the included query with columns().
+dev.cloudeko.database.UnsupportedFeatureException: A JSON object of related rows needs their column names. List the columns of the included query with columns().
 ```
 
 **Cause:** An include of all columns on MariaDB or SQLite. These databases build a JSON object from named columns,
-and Basepoint does not know the columns of a table.
+and Cloudeko Database does not know the columns of a table.
 
 **Fix:** Call `columns` on the included query, such as `items.query().on("order_id", "id").columns("id", "sku")`.
 
@@ -48,7 +48,7 @@ included rows with `limit`.
 ## SQL Server moves a timestamp by at most 68 years, but the duration is...
 
 ```text
-dev.horizon.basepoint.UnsupportedFeatureException: SQL Server moves a timestamp by at most 68 years, but the duration is PT876000H.
+dev.cloudeko.database.UnsupportedFeatureException: SQL Server moves a timestamp by at most 68 years, but the duration is PT876000H.
 ```
 
 **Cause:** `add` or `subtract` of a timestamp and a duration beyond 68 years on SQL Server, whose `DATEADD` takes the
@@ -61,14 +61,14 @@ seconds as an `int`.
 ## The Standard dialect does not render includes.
 
 ```text
-dev.horizon.basepoint.UnsupportedFeatureException: The Standard dialect does not render includes.
+dev.cloudeko.database.UnsupportedFeatureException: The Standard dialect does not render includes.
 ```
 
 **Cause:** An include on a dialect of your own without decorators of `Include.One` and `Include.Many`. Standard SQL
 has no syntax for an include.
 
 **Fix:** Decorate `Include.One` and `Include.Many` into the JSON functions of your database. The dialects of
-Basepoint show how, such as `PostgresObject` and `PostgresArray`.
+Cloudeko Database show how, such as `PostgresObject` and `PostgresArray`.
 
 **Verify:** The query with an include builds.
 

@@ -1,8 +1,8 @@
-# Basepoint
+# Cloudeko Database
 
-Basepoint builds SQL statements for PostgreSQL, MariaDB, SQL Server and SQLite. You describe a query, insert, update
-or delete with immutable builders, and Basepoint gives the SQL text of your database and the values of its
-placeholders. You run the statement with any client, such as JDBC, R2DBC or the Vert.x SQL client. Basepoint does
+Cloudeko Database builds SQL statements for PostgreSQL, MariaDB, SQL Server and SQLite. You describe a query, insert, update
+or delete with immutable builders, and Cloudeko Database gives the SQL text of your database and the values of its
+placeholders. You run the statement with any client, such as JDBC, R2DBC or the Vert.x SQL client. Cloudeko Database does
 not connect to a database and does not need a schema.
 
 To build your first query, see [Get started](get-started.md).

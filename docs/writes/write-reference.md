@@ -1,6 +1,6 @@
 # Write reference
 
-The builders of writes are in the package `dev.horizon.basepoint`. Every builder is immutable, and every method
+The builders of writes are in the package `dev.cloudeko.database`. Every builder is immutable, and every method
 returns a new builder. For the tasks, see [Insert rows](insert-rows.md), [Update rows](update-rows.md) and
 [Delete rows](delete-rows.md).
 

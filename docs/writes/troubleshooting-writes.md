@@ -5,10 +5,10 @@ The errors of inserts, updates and deletes, the most frequent first.
 ## The update has no filter. Add a filter with where(), or call all() to...
 
 ```text
-dev.horizon.basepoint.UnfilteredWriteException: The update has no filter. Add a filter with where(), or call all() to update every row.
+dev.cloudeko.database.UnfilteredWriteException: The update has no filter. Add a filter with where(), or call all() to update every row.
 ```
 
-**Cause:** `build()` or `statement()` of an update without `where` and without `all()`. Basepoint refuses it, so that
+**Cause:** `build()` or `statement()` of an update without `where` and without `all()`. Cloudeko Database refuses it, so that
 a forgotten filter does not change every row of the table. The delete has the same error: `The delete has no
 filter.`
 
@@ -97,7 +97,7 @@ java.lang.IllegalArgumentException: A row that uses the default value of every c
 java.sql.SQLSyntaxErrorException: (conn=12) You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'RETURNING `id`' at line 1
 ```
 
-**Cause:** `returning` of an update on MariaDB before version 13.0, which has no `UPDATE ... RETURNING`. Basepoint
+**Cause:** `returning` of an update on MariaDB before version 13.0, which has no `UPDATE ... RETURNING`. Cloudeko Database
 renders the statement, and the database rejects it.
 
 **Fix:** Upgrade to MariaDB 13.0, or leave out `returning` and read the updated rows with a SELECT in the same

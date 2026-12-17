@@ -8,8 +8,8 @@ decides it, and write it as [filter text](filter-text-syntax.md) when the users 
 The examples on this page use these imports and references:
 
 ```java
-import static dev.horizon.basepoint.expression.Expression.*;
-import static dev.horizon.basepoint.filter.Filter.*;
+import static dev.cloudeko.database.expression.Expression.*;
+import static dev.cloudeko.database.filter.Filter.*;
 
 Dialect dialect = new PostgresDialect();
 CollectionReference orders = dialect.collection("orders");
@@ -37,7 +37,7 @@ The query renders:
 SELECT "t0".* FROM "orders" AS "t0" WHERE (("t0"."region" = $1) OR ("t0"."total" >= $2))
 ```
 
-Every value is a placeholder. Basepoint never writes a value into the SQL text.
+Every value is a placeholder. Cloudeko Database never writes a value into the SQL text.
 
 ## Write the filter as text
 
@@ -56,7 +56,7 @@ SELECT "t0".* FROM "orders" AS "t0" WHERE (("t0"."state" = $1) AND ("t0"."total"
 That is the SQL of the Java filter `and(eq("state", "OPEN"), gt("total", 100))`. Empty text matches every row. For
 the full syntax, see [Filter text syntax](filter-text-syntax.md).
 
-To use CEL instead, add the `aquery-grammar-cel` dependency and pass its parser to `Filter.of`:
+To use CEL instead, add the `cloudeko-aip-grammar-cel` dependency and pass its parser to `Filter.of`:
 
 ```java
 Filter open = Filter.of("state == 'OPEN' && total > 100", new CelFilterParser());

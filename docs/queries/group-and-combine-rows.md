@@ -9,8 +9,8 @@ with `union`, `intersect` and `except`. For one aggregate of related rows in eac
 The examples on this page use these imports:
 
 ```java
-import static dev.horizon.basepoint.expression.Expression.*;
-import static dev.horizon.basepoint.filter.Filter.*;
+import static dev.cloudeko.database.expression.Expression.*;
+import static dev.cloudeko.database.filter.Filter.*;
 ```
 
 ## Aggregate rows

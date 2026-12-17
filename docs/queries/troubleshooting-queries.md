@@ -32,7 +32,7 @@ relation on another query.
 ## A subquery selects one column, but this query selects 2 columns...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: A subquery selects one column, but this query selects 2 columns. Select one with count(), select(name, value) or columns(name).
+dev.cloudeko.database.InvalidQueryException: A subquery selects one column, but this query selects 2 columns. Select one with count(), select(name, value) or columns(name).
 ```
 
 **Cause:** `subquery` of a query that selects all columns or more than one. A subquery is one value.
@@ -45,7 +45,7 @@ related rows, use `include`.
 ## A statement inside another statement cannot have WITH queries...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: A statement inside another statement cannot have WITH queries, because SQL Server allows WITH only at the start of a statement. Call with() on the outermost query.
+dev.cloudeko.database.InvalidQueryException: A statement inside another statement cannot have WITH queries, because SQL Server allows WITH only at the start of a statement. Call with() on the outermost query.
 ```
 
 **Cause:** `with` on a query that is part of another statement: an include, a subquery, `exists`, a relation, or an
@@ -58,7 +58,7 @@ operand of a union.
 ## The rows of the relation customer have no on(), so every row would...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The rows of the relation customer have no on(), so every row would relate to every row. Relate them with on(column, outerColumn).
+dev.cloudeko.database.InvalidQueryException: The rows of the relation customer have no on(), so every row would relate to every row. Relate them with on(column, outerColumn).
 ```
 
 **Cause:** `relation` of a query without `on`.
@@ -70,7 +70,7 @@ dev.horizon.basepoint.InvalidQueryException: The rows of the relation customer h
 ## The rows of the relation customer can have only on() and filters...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The rows of the relation customer can have only on() and filters. A relation of selected, grouped, sorted or limited rows is not supported.
+dev.cloudeko.database.InvalidQueryException: The rows of the relation customer can have only on() and filters. A relation of selected, grouped, sorted or limited rows is not supported.
 ```
 
 **Cause:** `relation` of a query with `columns`, `select`, `groupBy`, `orderBy`, `limit` or another such call, or of
@@ -84,7 +84,7 @@ related rows, use `include`.
 ## The outer column order.id reads the relation order, which the query...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The outer column order.id reads the relation order, which the query does not name before it.
+dev.cloudeko.database.InvalidQueryException: The outer column order.id reads the relation order, which the query does not name before it.
 ```
 
 **Cause:** A relation whose `on` reads a path of a relation that the query names after it, or not at all.
@@ -97,7 +97,7 @@ dev.horizon.basepoint.InvalidQueryException: The outer column order.id reads the
 ## The combined queries come from different dialects, and the statement...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The combined queries come from different dialects, and the statement renders with one. Read both from collections of the same dialect.
+dev.cloudeko.database.InvalidQueryException: The combined queries come from different dialects, and the statement renders with one. Read both from collections of the same dialect.
 ```
 
 **Cause:** `union`, `intersect` or `except` of queries from dialects that are not equal, such as a dialect with
@@ -111,7 +111,7 @@ dev.horizon.basepoint.InvalidQueryException: The combined queries come from diff
 ## The query has two relations named order.
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The query has two relations named order.
+dev.cloudeko.database.InvalidQueryException: The query has two relations named order.
 ```
 
 **Cause:** Two calls of `relation` with one name. `The query has two WITH queries named big.` is the same error for
@@ -124,7 +124,7 @@ dev.horizon.basepoint.InvalidQueryException: The query has two relations named o
 ## The start of the recursive WITH query tree reads it...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The start of the recursive WITH query tree reads it. Only the step reads it, through a relation.
+dev.cloudeko.database.InvalidQueryException: The start of the recursive WITH query tree reads it. Only the step reads it, through a relation.
 ```
 
 **Cause:** The start and the step of `withRecursive` are in the wrong order, or the start reads the WITH query. The
@@ -138,7 +138,7 @@ related errors say that the step does not read the WITH query, or that a part ha
 ## The WITH query big relates its rows with on(), but a WITH query has...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: The WITH query big relates its rows with on(), but a WITH query has no enclosing row. Leave out on().
+dev.cloudeko.database.InvalidQueryException: The WITH query big relates its rows with on(), but a WITH query has no enclosing row. Leave out on().
 ```
 
 **Cause:** `with` of a query with `on`.
@@ -150,7 +150,7 @@ dev.horizon.basepoint.InvalidQueryException: The WITH query big relates its rows
 ## An included query cannot select a column named bp_n, which includes...
 
 ```text
-dev.horizon.basepoint.InvalidQueryException: An included query cannot select a column named bp_n, which includes use to keep the order of their rows. Select it under another name.
+dev.cloudeko.database.InvalidQueryException: An included query cannot select a column named bp_n, which includes use to keep the order of their rows. Select it under another name.
 ```
 
 **Cause:** An include of a query that selects a column or value named `bp_n`. PostgreSQL and SQLite number the rows

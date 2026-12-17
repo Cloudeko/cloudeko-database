@@ -7,10 +7,10 @@ the tree, and decorators can rewrite parts of the tree before they render.
 
 | Package                            | Contents                                                                                     |
 | ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| `dev.horizon.basepoint`            | `Dialect`, `CollectionReference`, the builders `Query`, `InsertQuery`, `UpdateQuery` and `DeleteQuery`, and the exceptions |
-| `dev.horizon.basepoint.expression` | `Expression`, its factories such as `column` and `sum`, and a record for each kind of value  |
-| `dev.horizon.basepoint.filter`     | `Filter`, its factories such as `eq` and `exists`, and a record for each kind of filter      |
-| `dev.horizon.basepoint.statement`  | `Statement`, `Source`, the clauses, `Include`, `StatementWriter` and `Decorator`             |
+| `dev.cloudeko.database`            | `Dialect`, `CollectionReference`, the builders `Query`, `InsertQuery`, `UpdateQuery` and `DeleteQuery`, and the exceptions |
+| `dev.cloudeko.database.expression` | `Expression`, its factories such as `column` and `sum`, and a record for each kind of value  |
+| `dev.cloudeko.database.filter`     | `Filter`, its factories such as `eq` and `exists`, and a record for each kind of filter      |
+| `dev.cloudeko.database.statement`  | `Statement`, `Source`, the clauses, `Include`, `StatementWriter` and `Decorator`             |
 
 You build statements with the first three packages. Dialects and decorators work with the fourth.
 

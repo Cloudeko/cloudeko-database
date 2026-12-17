@@ -8,8 +8,8 @@ every row, so that a forgotten filter does not change the whole table.
 The examples on this page use these imports:
 
 ```java
-import static dev.horizon.basepoint.expression.Expression.*;
-import static dev.horizon.basepoint.filter.Filter.*;
+import static dev.cloudeko.database.expression.Expression.*;
+import static dev.cloudeko.database.filter.Filter.*;
 ```
 
 ## Update rows

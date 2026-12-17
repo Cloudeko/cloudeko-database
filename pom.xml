@@ -2,14 +2,14 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>dev.horizon</groupId>
-  <artifactId>basepoint-parent</artifactId>
-  <version>0.4.2-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-database-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
-  <name>Basepoint</name>
+  <name>Cloudeko Database</name>
   <description>A lightweight SQL builder: collections, filters and includes in, SQL and its values out.</description>
-  <url>https://github.com/zZHorizonZz/basepoint</url>
+  <url>https://github.com/cloudeko/cloudeko-database</url>
 
   <licenses>
     <license>
@@ -19,9 +19,9 @@
   </licenses>
 
   <scm>
-    <connection>scm:git:https://github.com/zZHorizonZz/basepoint.git</connection>
-    <developerConnection>scm:git:git@github.com:zZHorizonZz/basepoint.git</developerConnection>
-    <url>https://github.com/zZHorizonZz/basepoint</url>
+    <connection>scm:git:https://github.com/cloudeko/cloudeko-database.git</connection>
+    <developerConnection>scm:git:git@github.com:cloudeko/cloudeko-database.git</developerConnection>
+    <url>https://github.com/cloudeko/cloudeko-database</url>
     <tag>HEAD</tag>
   </scm>
 
@@ -29,21 +29,21 @@
     <repository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/basepoint</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
     </repository>
     <snapshotRepository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/basepoint</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
     </snapshotRepository>
   </distributionManagement>
 
   <modules>
-    <module>basepoint-dialect</module>
-    <module>basepoint-dialect-postgres</module>
-    <module>basepoint-dialect-mariadb</module>
-    <module>basepoint-dialect-sqlserver</module>
-    <module>basepoint-dialect-sqlite</module>
+    <module>cloudeko-database-dialect</module>
+    <module>cloudeko-database-dialect-postgres</module>
+    <module>cloudeko-database-dialect-mariadb</module>
+    <module>cloudeko-database-dialect-sqlserver</module>
+    <module>cloudeko-database-dialect-sqlite</module>
   </modules>
 
   <properties>
@@ -51,7 +51,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.release>25</maven.compiler.release>
 
-    <aquery.version>0.4.0</aquery.version>
+    <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
 
     <testcontainers.version>2.0.5</testcontainers.version>
     <postgresql.version>42.7.14</postgresql.version>
@@ -67,19 +67,19 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>aquery-api</artifactId>
-        <version>${aquery.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-aip-api</artifactId>
+        <version>${cloudeko-aip.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>aquery-grammar-ebnf</artifactId>
-        <version>${aquery.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-aip-grammar-ebnf</artifactId>
+        <version>${cloudeko-aip.version}</version>
       </dependency>
       <dependency>
-        <groupId>dev.horizon</groupId>
-        <artifactId>aquery-grammar-cel</artifactId>
-        <version>${aquery.version}</version>
+        <groupId>dev.cloudeko</groupId>
+        <artifactId>cloudeko-aip-grammar-cel</artifactId>
+        <version>${cloudeko-aip.version}</version>
       </dependency>
       <dependency>
         <groupId>org.testcontainers</groupId>
@@ -126,7 +126,7 @@
   <repositories>
     <repository>
       <id>github</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/aquery</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
     </repository>
   </repositories>
 

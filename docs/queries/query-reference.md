@@ -1,7 +1,7 @@
 # Query reference
 
-The methods of `Query` and of `Expression`. `Query` is in the package `dev.horizon.basepoint`, and `Expression` in
-`dev.horizon.basepoint.expression`. A query is immutable, and every method returns a new query. For the tasks, see
+The methods of `Query` and of `Expression`. `Query` is in the package `dev.cloudeko.database`, and `Expression` in
+`dev.cloudeko.database.expression`. A query is immutable, and every method returns a new query. For the tasks, see
 [Queries](README.md).
 
 ## `Dialect.collection`
