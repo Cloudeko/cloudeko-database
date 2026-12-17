@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Cloudeko/cloudeko-database/compare/v0.1.0...v0.1.1) (2026-12-17)
+
+
+### Dependencies
+
+* use the 0.1.1 releases of cloudeko-aip ([#6](https://github.com/Cloudeko/cloudeko-database/issues/6)) ([e41985e](https://github.com/Cloudeko/cloudeko-database/commit/e41985efdca148d1d6cf4494a21ad043134845a2))
+
 ## 0.1.0 (2026-12-17)
 
 
