@@ -33,7 +33,7 @@ In this guide, you add Cloudeko Database for PostgreSQL to a Maven project, buil
      <dependency>
        <groupId>dev.cloudeko</groupId>
        <artifactId>cloudeko-database-dialect-postgres</artifactId>
-       <version>0.1.0-SNAPSHOT</version>
+       <version>0.1.0</version>
      </dependency>
    </dependencies>
    ```
