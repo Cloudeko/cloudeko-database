@@ -58,6 +58,12 @@ To test another server version, set its image with a system property:
 
 For example: `mvn verify -Dcloudeko.database.test.mariadb.image=mariadb:11.4`.
 
+To test the oldest version of each server that Cloudeko Database supports, run:
+
+```sh
+mvn verify -Poldest-databases
+```
+
 ## Planned
 
 - **Options of one dialect.** A way to ask for SQL that only one database has, such as PostgreSQL's `@>` for the

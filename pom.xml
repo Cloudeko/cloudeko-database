@@ -2,6 +2,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <parent>
+    <groupId>dev.cloudeko</groupId>
+    <artifactId>cloudeko-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath/>
+  </parent>
+
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-database-parent</artifactId>
   <version>0.1.2-SNAPSHOT</version>
@@ -25,19 +32,6 @@
     <tag>HEAD</tag>
   </scm>
 
-  <distributionManagement>
-    <repository>
-      <id>github</id>
-      <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
-    </repository>
-    <snapshotRepository>
-      <id>github</id>
-      <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
-    </snapshotRepository>
-  </distributionManagement>
-
   <modules>
     <module>cloudeko-database-dialect</module>
     <module>cloudeko-database-dialect-postgres</module>
@@ -47,21 +41,9 @@
   </modules>
 
   <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <maven.compiler.release>25</maven.compiler.release>
-
+    <github.repository>cloudeko-database</github.repository>
     <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
-
-    <testcontainers.version>2.0.5</testcontainers.version>
-    <postgresql.version>42.7.15</postgresql.version>
-    <mariadb-client.version>4.0.0</mariadb-client.version>
-    <mssql-jdbc.version>13.6.3.jre11</mssql-jdbc.version>
-    <sqlite-jdbc.version>3.55.0.0</sqlite-jdbc.version>
     <jackson.version>2.23.1</jackson.version>
-
-    <junit.version>6.1.3</junit.version>
-    <assertj.version>3.27.7</assertj.version>
   </properties>
 
   <dependencyManagement>
@@ -82,43 +64,9 @@
         <version>${cloudeko-aip.version}</version>
       </dependency>
       <dependency>
-        <groupId>org.testcontainers</groupId>
-        <artifactId>testcontainers-bom</artifactId>
-        <version>${testcontainers.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.postgresql</groupId>
-        <artifactId>postgresql</artifactId>
-        <version>${postgresql.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.mariadb.jdbc</groupId>
-        <artifactId>mariadb-java-client</artifactId>
-        <version>${mariadb-client.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>com.microsoft.sqlserver</groupId>
-        <artifactId>mssql-jdbc</artifactId>
-        <version>${mssql-jdbc.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.xerial</groupId>
-        <artifactId>sqlite-jdbc</artifactId>
-        <version>${sqlite-jdbc.version}</version>
-      </dependency>
-      <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
         <version>${jackson.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.junit</groupId>
-        <artifactId>junit-bom</artifactId>
-        <version>${junit.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -126,7 +74,8 @@
   <repositories>
     <repository>
       <id>github</id>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
+      <name>GitHub Packages</name>
+      <url>https://maven.pkg.github.com/cloudeko/*</url>
     </repository>
   </repositories>
 
@@ -139,7 +88,6 @@
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-core</artifactId>
-      <version>${assertj.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -150,10 +98,6 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.16.0</version>
-          <configuration>
-            <release>${maven.compiler.release}</release>
-          </configuration>
           <executions>
             <execution>
               <id>default-testCompile</id>
@@ -170,45 +114,10 @@
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-jar-plugin</artifactId>
-          <version>3.5.1</version>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.7.0</version>
           <configuration>
             <useModulePath>false</useModulePath>
           </configuration>
-        </plugin>
-        <plugin>
-          <groupId>com.diffplug.spotless</groupId>
-          <artifactId>spotless-maven-plugin</artifactId>
-          <version>3.12.0</version>
-          <configuration>
-            <java>
-              <includes>
-                <include>src/main/java/**/*.java</include>
-                <include>src/test/java/**/*.java</include>
-              </includes>
-              <eclipse>
-                <file>${maven.multiModuleProjectDirectory}/eclipse-format.xml</file>
-              </eclipse>
-              <importOrder/>
-              <removeUnusedImports/>
-              <trimTrailingWhitespace/>
-              <endWithNewline/>
-            </java>
-          </configuration>
-          <executions>
-            <execution>
-              <id>check-formatting</id>
-              <goals>
-                <goal>check</goal>
-              </goals>
-              <phase>validate</phase>
-            </execution>
-          </executions>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -219,4 +128,28 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- The oldest version of each server that Cloudeko Database supports. Without this profile, the tests use the newest. -->
+    <profile>
+      <id>oldest-databases</id>
+      <build>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-surefire-plugin</artifactId>
+              <configuration>
+                <systemPropertyVariables>
+                  <cloudeko.database.test.postgres.image>postgres:13-alpine</cloudeko.database.test.postgres.image>
+                  <cloudeko.database.test.mariadb.image>mariadb:11.4</cloudeko.database.test.mariadb.image>
+                  <cloudeko.database.test.sqlserver.image>mcr.microsoft.com/mssql/server:2017-latest</cloudeko.database.test.sqlserver.image>
+                </systemPropertyVariables>
+              </configuration>
+            </plugin>
+          </plugins>
+        </pluginManagement>
+      </build>
+    </profile>
+  </profiles>
 </project>
