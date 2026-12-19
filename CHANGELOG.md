@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Cloudeko/cloudeko-database/compare/v0.1.1...v0.1.2) (2026-12-19)
+
+
+### Dependencies
+
+* update dependency dev.cloudeko:cloudeko-parent to v0.1.1 ([#9](https://github.com/Cloudeko/cloudeko-database/issues/9)) ([b0a3ba9](https://github.com/Cloudeko/cloudeko-database/commit/b0a3ba99f36222810abfedd66244877040247fe0))
+
 ## [0.1.1](https://github.com/Cloudeko/cloudeko-database/compare/v0.1.0...v0.1.1) (2026-12-17)
 
 
