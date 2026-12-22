@@ -20,7 +20,7 @@ In this guide, you add Cloudeko Database for PostgreSQL to a Maven project, buil
 1. Add the GitHub Packages repository and the module for your database to your `pom.xml`. This guide uses
    PostgreSQL:
 
-   <!-- x-release-please-start-version -->
+   <!-- x-release-please-released-start-version -->
    ```xml
    <repositories>
      <repository>
@@ -33,11 +33,11 @@ In this guide, you add Cloudeko Database for PostgreSQL to a Maven project, buil
      <dependency>
        <groupId>dev.cloudeko</groupId>
        <artifactId>cloudeko-database-dialect-postgres</artifactId>
-       <version>0.1.3-SNAPSHOT</version>
+       <version>0.1.2</version>
      </dependency>
    </dependencies>
    ```
-   <!-- x-release-please-end -->
+   <!-- x-release-please-released-end -->
 
 2. Create a personal access token with the `read:packages` scope, and add it to `~/.m2/settings.xml`:
 
