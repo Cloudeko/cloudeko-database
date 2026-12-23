@@ -42,7 +42,7 @@
 
   <properties>
     <github.repository>cloudeko-database</github.repository>
-    <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
+    <cloudeko-aip.version>0.1.2</cloudeko-aip.version>
     <jackson.version>2.23.1</jackson.version>
   </properties>
 
